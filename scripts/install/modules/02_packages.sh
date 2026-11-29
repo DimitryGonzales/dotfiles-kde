@@ -79,3 +79,19 @@ packages=(
     yadm
     yt-dlp
 )
+
+# Check if the package list is empty
+if [[ "${#packages[@]}" -eq 0 ]]; then
+    log info "the package list is empty"
+    return 0
+fi
+
+# Install the packages
+if ! paru -S --needed "${packages[@]}"; then
+    log error "failed to install the packages"
+    return 1
+fi
+
+log success "installed the packages"
+
+return 0
