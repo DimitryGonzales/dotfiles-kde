@@ -1,24 +1,19 @@
-shell="zsh"
+shell_name="zsh"
 
-# Determine the shell path
-if ! shell_path="$(command -v "$shell")"; then
-    log error "failed to determine the shell path: $shell"
+if ! shell_path="$(command -v "$shell_name")"; then
+    log error "failed to determine the shell path: $shell_name"
     return 1
 fi
 
-# Set the default shell
 if [[ "$SHELL" == "$shell_path" ]]; then
-    log info "the shell is already the default: $shell"
+    log info "the shell is already the default: $shell_path"
     return 0
 fi
 
-log action "setting the shell as the default: $shell"
-
 if ! chsh -s "$shell_path" >/dev/null; then
-    log error "failed to set the shell as the default"
+    log error "failed to set the shell as the default: $shell_path"
     return 1
 fi
-
-log success "set the shell as the default"
+log success "set the shell as the default: $shell_path"
 
 return 0

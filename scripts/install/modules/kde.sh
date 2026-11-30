@@ -1,4 +1,7 @@
-config_dir="$HOME/.config"
+config_directory="$HOME/.config"
+
+kdeglobals_path="$config_directory/kdeglobals"
+plasma_localerc_path="$config_directory/plasma-localerc"
 
 kfiledialog_keys=(
     # Places icons
@@ -28,44 +31,40 @@ set_kde_keys() {
     local group="$2"
     shift 2
 
-    local file_name scope entry key value current_value
-    file_name="$(basename "$file")"
-    scope="$file_name > $group"
+    local file_name entry key value
 
-    # Check if the key list is empty
-    if [[ "${#@}" -eq 0 ]]; then
-        log info "the key list is empty"
+    if [[ ! -f "$file" ]]; then
+        log error "the file does not exist: $file"
+        return 1
+    fi
+
+    if (("${#@}" == 0)); then
+        log info "the kde key list is empty"
         return 0
     fi
 
-    # Set the keys
+    file_name="$(basename "$file")"
+
     for entry in "$@"; do
         key="${entry%%:*}"
         value="${entry#*:}"
 
-        # Check if the key is already set to the new value
         if [[ "$(kreadconfig6 --file "$file" --group "$group" --key "$key")" == "$value" ]]; then
-            log info "the key is already set to $value: $key ($scope)"
+            log info "the kde key is already set to the value: $key ($file_name > $group) = $value"
             continue
         fi
 
-        log action "setting the key to $value: $key ($scope)"
-
         if ! kwriteconfig6 --file "$file" --group "$group" --key "$key" "$value"; then
-            log error "failed to set the key"
+            log error "failed to set the kde key to the value: $key ($file_name > $group) = $value"
             return 1
         fi
-
-        log success "set the key"
+        log success "set the kde key to the value: $key ($file_name > $group) = $value"
     done
 
     return 0
 }
 
-# Set the KFileDialog keys
-set_kde_keys "$config_dir/kdeglobals" "KFileDialog Settings" "${kfiledialog_keys[@]}" || return 1
-
-# Set the locale keys
-set_kde_keys "$config_dir/plasma-localerc" "Formats" "${locale_keys[@]}" || return 1
+set_kde_keys "$kdeglobals_path" "KFileDialog Settings" "${kfiledialog_keys[@]}" || return 1
+set_kde_keys "$plasma_localerc_path" "Formats" "${locale_keys[@]}" || return 1
 
 return 0

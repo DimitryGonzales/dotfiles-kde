@@ -1,6 +1,4 @@
 services=(
-    user:opentabletdriver.service
-
     system:docker.socket
     system:paccache.timer
     system:plasmalogin.service
@@ -9,46 +7,42 @@ services=(
     system:systemd-resolved.service
     system:tor.service
     system:ufw.service
+
+    user:opentabletdriver.service
 )
 
-# Check if the service list is empty
-if [[ "${#services[@]}" -eq 0 ]]; then
-    log info "the list of services is empty"
+if (("${#services[@]}" == 0)); then
+    log info "the service list is empty"
     return 0
 fi
 
-# Enable the services
 for entry in "${services[@]}"; do
     type="${entry%%:*}"
     service="${entry#*:}"
 
     case "$type" in
     "system")
-        command=(sudo systemctl)
+        prefix=(sudo)
         ;;
     "user")
-        command=(systemctl)
+        prefix=()
         ;;
     *)
-        log error "unknown service type: $type"
+        log error "invalid service type: $service ($type)"
         return 1
         ;;
     esac
 
-    # Check if the service is already enabled
-    if "${command[@]}" "--$type" is-enabled --quiet "$service"; then
+    if "${prefix[@]}" systemctl "--$type" is-enabled --quiet "$service"; then
         log info "the service is already enabled: $service ($type)"
         continue
     fi
 
-    log action "enabling the service: $service ($type)"
-
-    if ! "${command[@]}" "--$type" enable --quiet "$service"; then
-        log error "failed to enable the service"
+    if ! "${command[@]}" systemctl "--$type" enable --quiet "$service"; then
+        log error "failed to enable the service: $service ($type)"
         return 1
     fi
-
-    log success "enabled the service"
+    log success "enabled the service: $service ($type)"
 done
 
 return 0
