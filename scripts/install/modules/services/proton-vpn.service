@@ -1,0 +1,12 @@
+[Unit]
+Description=Proton VPN
+PartOf=graphical-session.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/protonvpn-app
+Restart=always
+
+[Install]
+WantedBy=graphical-session.target

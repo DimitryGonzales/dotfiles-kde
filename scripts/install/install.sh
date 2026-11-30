@@ -2,6 +2,8 @@
 
 shopt -s dotglob nullglob
 
+PURPLE="\033[0;35m"
+
 script_directory="$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")"
 modules_directory="$script_directory/modules"
 modules=("$modules_directory"/*.sh "$modules_directory"/*/*.sh)
@@ -12,6 +14,7 @@ log() {
 
     local RED="\033[0;31m"
     local GREEN="\033[0;32m"
+    local YELLOW="\033[0;33m"
     local BLUE="\033[0;34m"
     local RESET="\033[0m"
 
@@ -19,6 +22,7 @@ log() {
     case "$type" in
     "ERROR") type_color="$RED" ;;
     "SUCCESS") type_color="$GREEN" ;;
+    "ALERT") type_color="$YELLOW" ;;
     "INFO") type_color="$BLUE" ;;
     *)
         log error "invalid log type: $type"
@@ -79,22 +83,6 @@ copy_file() {
     return 0
 }
 
-prompt() {
-    local prompt="$1"
-
-    if [[ -z "$prompt" ]]; then
-        log error "the prompt is empty"
-        return 1
-    fi
-
-    local option
-    read -rp "$prompt [Y/n] " option || return 1
-    [[ -n "$option" && "${option,,}" != "y" ]] &&
-        return 1
-
-    return 0
-}
-
 if ! grep -Fxq "[multilib]" /etc/pacman.conf; then
     log error "enable the multilib repository before executing the script"
     exit 1
@@ -121,22 +109,22 @@ for i in "${!modules[@]}"; do
     next_module_name="$(basename "${modules[i + 1]}")"
     next_module_name="${next_module_name#[0-9][0-9]_}"
 
+    ((i > 0)) && echo
+    printf "%b[%s]%b\n" "$PURPLE" "$module_name" "$RESET"
+
     if ! (source "$module"); then
         log error "failed to execute the module: $module_name"
         exit 1
     fi
     log success "executed the module: $module_name"
-
-    if ((i + 1 < "${#modules[@]}")); then
-        prompt "Execute the next module ($next_module_name)?" || exit 0
-    fi
 done
 
 log success "the script has finished executing"
 
-if prompt "A reboot is necessary to apply all changes. Reboot now?"; then
+read -rp "A reboot is necessary to apply all changes. Reboot now? [Y/n]" reboot_option || return 1
+if [[ -z "$reboot_option" || "${reboot_option,,}" == "y" ]]; then
     for ((i = 10; i > 0; i--)); do
-        log info "rebooting in $i seconds"
+        log alert "rebooting in $i seconds"
         sleep 1
     done
 
