@@ -62,12 +62,8 @@ for entry in "${custom_services[@]}" "${package_services[@]}"; do
     service="${entry#*:}"
 
     case "$type" in
-    "system")
-        prefix=(sudo)
-        ;;
-    "user")
-        prefix=()
-        ;;
+    "system") prefix=(sudo) ;;
+    "user") prefix=() ;;
     *)
         log error "invalid service type: $service ($type)"
         return 1

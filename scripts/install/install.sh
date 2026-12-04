@@ -109,7 +109,8 @@ for i in "${!modules[@]}"; do
     next_module_name="$(basename "${modules[i + 1]}")"
     next_module_name="${next_module_name#[0-9][0-9]_}"
 
-    ((i > 0)) && echo
+    ((i > 0)) &&
+        echo
     printf "%b[%s]%b\n" "$PURPLE" "$module_name" "$RESET"
 
     if ! (source "$module"); then
