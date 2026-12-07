@@ -1,18 +1,20 @@
 packages=(
     # Browsers
     brave-origin-bin
-    mullvad-browser-bin
     torbrowser-launcher
 
     # Dev
     docker docker-buildx docker-compose
     git
-    insomnia-bin
     jdk-openjdk
     nodejs
     python
     shellcheck shfmt
     zed
+
+    # Filesystems
+    btrfs-progs
+    fuse2 fuse3
 
     # Fonts
     inter-font
@@ -33,17 +35,30 @@ packages=(
     dolphin dolphin-plugins ffmpegthumbs kdegraphics-thumbnailers
     dragon
     filelight
-    kcolorchooser
     koko
     konsole
     partitionmanager
     plasma-login-manager
-    plasma-meta bibata-cursor-theme-bin darkly-bin darkly-gtk-git
+    plasma-meta
+
+    # Media
+    constrict
+    gallery-dl
+    gpu-screen-recorder gpu-screen-recorder-gtk
+    spotify-launcher
+    yt-dlp
+
+    # Pacman
+    pacman-contrib
+    reflector
+
+    # Peripherals
+    opentabletdriver
+    piper
 
     # Security
     ente-auth-bin
     proton-vpn-gtk-app
-    ufw
     veracrypt
 
     # Social
@@ -55,13 +70,10 @@ packages=(
     vesktop-bin
 
     # System
-    btrfs-progs
-    fuse2 fuse3
     mesa lib32-mesa vulkan-radeon lib32-vulkan-radeon
-    opentabletdriver
-    pacman-contrib
     pipewire lib32-pipewire pipewire-alsa pipewire-audio pipewire-jack lib32-pipewire-jack pipewire-pulse wireplumber
-    reflector
+    ufw
+    yadm
 
     # Terminal
     bat
@@ -69,14 +81,9 @@ packages=(
     micro
     zsh zsh-autosuggestions zsh-completions zsh-pure-prompt zsh-syntax-highlighting
 
-    # Tools
-    constrict
-    gallery-dl
-    gpu-screen-recorder gpu-screen-recorder-gtk
-    piper
-    spotify-launcher
-    yadm
-    yt-dlp
+    # Theme
+    bibata-cursor-theme-bin
+    darkly-bin darkly-gtk-git
 )
 
 if (("${#packages[@]}" == 0)); then
