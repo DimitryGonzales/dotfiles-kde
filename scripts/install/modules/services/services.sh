@@ -28,12 +28,8 @@ else
         custom_service="${entry#*:}"
 
         case "$type" in
-        "system")
-            custom_service_destination="$system_services_dir/$custom_service"
-            ;;
-        "user")
-            custom_service_destination="$user_services_dir/$custom_service"
-            ;;
+        "system") custom_service_destination="$system_services_dir/$custom_service" ;;
+        "user") custom_service_destination="$user_services_dir/$custom_service" ;;
         *)
             log error "invalid custom service type: $custom_service ($type)"
             return 1
@@ -47,11 +43,13 @@ else
         log error "failed to reload the system service manager"
         return 1
     fi
+    log success "reloaded the system service manager"
 
     if ! systemctl --user daemon-reload; then
         log error "failed to reload the user service manager"
         return 1
     fi
+    log success "reloaded the user service manager"
 fi
 
 (("${#package_services[@]}" == 0)) &&
