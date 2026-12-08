@@ -45,6 +45,23 @@ log() {
     return 0
 }
 
+confirm() {
+    local message="$1"
+
+    if [[ -z "$message" ]]; then
+        log error "the message can't be empty"
+        return 1
+    fi
+
+    local reply
+    read -rp "$message [Y/n] " reply ||
+        return 1
+    [[ -n "$reply" && "${reply,,}" != "y" ]] &&
+        return 1
+
+    return 0
+}
+
 copy_file() {
     local source="$1"
     local destination="$2"
@@ -98,7 +115,8 @@ if (("${#modules[@]}" == 0)); then
     exit 0
 fi
 
-sudo -v || exit 1
+sudo -v ||
+    exit 1
 
 for i in "${!modules[@]}"; do
     module="${modules[i]}"
@@ -119,8 +137,7 @@ done
 
 log success "the script has finished executing"
 
-read -rp "A reboot is necessary to apply all changes. Reboot now? [Y/n]" reboot_option || return 1
-if [[ -z "$reboot_option" || "${reboot_option,,}" == "y" ]]; then
+if confirm "A reboot is necessary to apply all changes. Reboot now?"; then
     for ((i = 10; i > 0; i--)); do
         log alert "rebooting in $i seconds"
         sleep 1

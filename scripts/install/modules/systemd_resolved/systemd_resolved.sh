@@ -24,6 +24,7 @@ if [[ ! -f "$fallback_dns_conf_source" ]]; then
     return 1
 fi
 
-copy_file "$fallback_dns_conf_source" "$fallback_dns_conf_destination" || return 1
+copy_file "$fallback_dns_conf_source" "$fallback_dns_conf_destination" ||
+    return 1
 
 return 0

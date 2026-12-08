@@ -42,6 +42,7 @@ if ! sudo pacman -U --needed "${required_packages[@]}"; then
 fi
 log success "installed the required packages"
 
-copy_file "$pacman_cachyos_source" "$pacman_cachyos_destination" || return 1
+copy_file "$pacman_cachyos_source" "$pacman_cachyos_destination" ||
+    return 1
 
 return 0

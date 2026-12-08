@@ -9,6 +9,7 @@ if [[ ! -f "$mount_options_source" ]]; then
     return 1
 fi
 
-copy_file "$mount_options_source" "$mount_options_destination" || return 1
+copy_file "$mount_options_source" "$mount_options_destination" ||
+    return 1
 
 return 0

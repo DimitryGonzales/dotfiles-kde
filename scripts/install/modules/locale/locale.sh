@@ -13,7 +13,8 @@ if [[ ! -f "$locale_gen_source" ]]; then
     return 1
 fi
 
-copy_file "$locale_gen_source" "$locale_gen_destination" || return 1
+copy_file "$locale_gen_source" "$locale_gen_destination" ||
+    return 1
 
 if ! sudo locale-gen >/dev/null; then
     log error "failed to generate the locales"
@@ -26,6 +27,7 @@ if [[ ! -f "$locale_conf_source" ]]; then
     return 1
 fi
 
-copy_file "$locale_conf_source" "$locale_conf_destination" || return 1
+copy_file "$locale_conf_source" "$locale_conf_destination" ||
+    return 1
 
 return 0

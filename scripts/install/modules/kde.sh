@@ -64,7 +64,9 @@ set_kde_keys() {
     return 0
 }
 
-set_kde_keys "$kdeglobals_path" "KFileDialog Settings" "${kfiledialog_keys[@]}" || return 1
-set_kde_keys "$plasma_localerc_path" "Formats" "${locale_keys[@]}" || return 1
+set_kde_keys "$kdeglobals_path" "KFileDialog Settings" "${kfiledialog_keys[@]}" ||
+    return 1
+set_kde_keys "$plasma_localerc_path" "Formats" "${locale_keys[@]}" ||
+    return 1
 
 return 0
