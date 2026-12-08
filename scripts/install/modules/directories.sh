@@ -1,6 +1,9 @@
 software_directory="$HOME/software"
 
 directories=(
+    # Home
+    "$HOME/wallpapers"
+
     # Software
     "$software_directory/apps"
     "$software_directory/games"
