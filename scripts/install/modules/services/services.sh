@@ -20,6 +20,42 @@ package_services=(
     user:opentabletdriver.service
 )
 
+optional_services=(
+    system:fstrim.timer
+)
+
+enable_service() {
+    local type="$1"
+    local service="$2"
+
+    case "$type" in
+    "system") prefix=(sudo) ;;
+    "user") prefix=() ;;
+    *)
+        log error "invalid service type: $type ($service)"
+        return 1
+        ;;
+    esac
+
+    if ! "${prefix[@]}" systemctl --"$type" list-unit-files | grep -Fwq "$service"; then
+        log error "the service does not exist: $service"
+        return 1
+    fi
+
+    if "${prefix[@]}" systemctl "--$type" is-enabled --quiet "$service"; then
+        log info "the service is already enabled: $service ($type)"
+        return 0
+    fi
+
+    if ! "${prefix[@]}" systemctl "--$type" enable --quiet "$service"; then
+        log error "failed to enable the service: $service ($type)"
+        return 1
+    fi
+    log success "enabled the service: $service ($type)"
+
+    return 0
+}
+
 if (("${#custom_services[@]}" == 0)); then
     log info "the custom service list is empty"
 else
@@ -36,7 +72,8 @@ else
             ;;
         esac
 
-        copy_file "$module_directory/$custom_service" "$custom_service_destination" || return 1
+        copy_file "$module_directory/$custom_service" "$custom_service_destination" ||
+            return 1
     done
 
     if ! sudo systemctl --system daemon-reload; then
@@ -55,29 +92,31 @@ fi
 (("${#package_services[@]}" == 0)) &&
     log info "the package service list is empty"
 
-for entry in "${custom_services[@]}" "${package_services[@]}"; do
-    type="${entry%%:*}"
-    service="${entry#*:}"
+if (("${#custom_services[@]}" + "${#package_services[@]}" != 0)); then
+    for entry in "${custom_services[@]}" "${package_services[@]}"; do
+        type="${entry%%:*}"
+        service="${entry#*:}"
 
-    case "$type" in
-    "system") prefix=(sudo) ;;
-    "user") prefix=() ;;
-    *)
-        log error "invalid service type: $service ($type)"
-        return 1
-        ;;
-    esac
+        enable_service "$type" "$service" ||
+            return 1
+    done
+fi
 
-    if "${prefix[@]}" systemctl "--$type" is-enabled --quiet "$service"; then
-        log info "the service is already enabled: $service ($type)"
-        continue
-    fi
+if (("${#optional_services[@]}" == 0)); then
+    log info "the optional service list is empty"
+else
+    for entry in "${optional_services[@]}"; do
+        type="${entry%%:*}"
+        service="${entry#*:}"
 
-    if ! "${prefix[@]}" systemctl "--$type" enable --quiet "$service"; then
-        log error "failed to enable the service: $service ($type)"
-        return 1
-    fi
-    log success "enabled the service: $service ($type)"
-done
+        if ! confirm "Enable the optional service: $service ($type)?"; then
+            log alert "the optional service was not enabled: $service ($type)"
+            continue
+        fi
+
+        enable_service "$type" "$service" ||
+            return 1
+    done
+fi
 
 return 0
