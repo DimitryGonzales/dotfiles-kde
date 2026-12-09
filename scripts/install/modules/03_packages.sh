@@ -1,7 +1,6 @@
 packages=(
     # Browsers
     brave-origin-bin
-    helium-browser-bin
     torbrowser-launcher
 
     # Dev
