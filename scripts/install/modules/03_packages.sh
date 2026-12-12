@@ -46,9 +46,10 @@ packages=(
     pacman-contrib
     reflector
 
-    # Peripherals
+    # Devices
     opentabletdriver
     piper
+    ventoy-bin
 
     # Security
     ente-auth-bin
