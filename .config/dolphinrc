@@ -25,3 +25,6 @@ UseTabForSwitchingSplitView=true
 [IconsMode]
 IconSize=64
 PreviewSize=64
+
+[InformationPanel]
+dateFormat=ShortFormat
