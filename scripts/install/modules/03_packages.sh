@@ -1,17 +1,40 @@
 packages=(
+    # AMDGPU
+    lib32-mesa
+    lib32-vulkan-icd-loader
+    lib32-vulkan-radeon
+    mesa
+    vulkan-icd-loader
+    vulkan-radeon
+
     # Browsers
     brave-origin-bin
     helium-browser-bin
     torbrowser-launcher
 
     # Dev
-    docker docker-buildx docker-compose
-    git
+    git less libsecret
     jdk-openjdk
-    nodejs
-    python
-    shellcheck shfmt
+    nodejs npm
+    python python-pip
     zed
+
+    # Dev: docker
+    docker docker-buildx
+    docker-compose
+
+    # Dev: shell
+    shellcheck
+    shfmt
+
+    # Devices
+    opentabletdriver
+    piper
+    ventoy-bin
+
+    # Filesystems
+    e2fsprogs
+    fuse2 fuse3
 
     # Fonts
     inter-font
@@ -20,11 +43,17 @@ packages=(
     noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-extra
 
     # Gaming
-    gamemode lib32-gamemode
     heroic-games-launcher-bin
-    mangohud lib32-mangohud
     proton-ge-custom-bin
-    steam #millennium-bin
+    steam ntsync-autoload #millennium-bin
+
+    # Gaming: gamemode
+    lib32-gamemode
+    gamemode
+
+    # Gaming: mangohud
+    lib32-mangohud
+    mangohud
 
     # KDE
     ark 7zip unarchiver unrar
@@ -33,12 +62,13 @@ packages=(
     filelight
     koko
     konsole
+    kwallet kwalletmanager
     partitionmanager
     plasma-login-manager
     plasma-meta
 
     # Media
-    constrict
+    constrict libva-utils
     spotify-launcher
     yt-dlp
 
@@ -46,10 +76,10 @@ packages=(
     pacman-contrib
     reflector
 
-    # Devices
-    opentabletdriver
-    piper
-    ventoy-bin
+    # Pipewire
+    lib32-pipewire lib32-pipewire-jack
+    pipewire pipewire-alsa pipewire-audio pipewire-jack pipewire-pulse
+    wireplumber
 
     # Security
     ente-auth-bin
@@ -60,25 +90,32 @@ packages=(
     # Social
     element-desktop
     fluxer-bin
-    session-desktop-bin
+    session-desktop-bin libappindicator
     signal-desktop
     vesktop-bin
-
-    # System
-    fuse2 fuse3
-    mesa lib32-mesa vulkan-radeon lib32-vulkan-radeon
-    pipewire lib32-pipewire pipewire-alsa pipewire-audio pipewire-jack lib32-pipewire-jack pipewire-pulse wireplumber
 
     # Terminal
     bat
     eza
-    micro
+    micro wl-clipboard
     yadm
-    zsh zsh-autosuggestions zsh-completions zsh-pure-prompt zsh-syntax-highlighting
+
+    # Terminal: zsh
+    zsh zsh-autosuggestions zsh-completions zsh-history-substring-search zsh-syntax-highlighting
+    zsh-pure-prompt
 
     # Theme
     bibata-cursor-theme-bin
     darkly-bin darkly-gtk-git
+
+    # Wine
+    wine
+    wine-gecko
+    wine-mono
+
+    # Multi-package dependencies
+    kdialog   # helium-browser-bin proton-ge-custom-bin
+    libnotify # brave-origin-bin vesktop-bin
 )
 
 if (("${#packages[@]}" == 0)); then
