@@ -19,7 +19,7 @@ pacman_cachyos_destination="/etc/$pacman_cachyos_name"
 if sudo pacman-key --list-keys "$repository_key" &>/dev/null; then
     log info "the repository key is already imported: $repository_key"
 else
-    if ! sudo pacman-key --recv-keys "$repository_key" --keyserver "$key_server" >/dev/null; then
+    if ! sudo pacman-key --recv-keys "$repository_key" --keyserver "$key_server" &>/dev/null; then
         log error "failed to import the repository key: $repository_key"
         return 1
     fi
@@ -29,7 +29,7 @@ fi
 if sudo gpg --homedir "$gpg_homedir" --check-sigs "$repository_key" 2>/dev/null | grep -q 'sig! *L.*Pacman Keyring Master Key'; then
     log info "the repository key is already signed: $repository_key"
 else
-    if ! sudo pacman-key --lsign-key "$repository_key" >/dev/null; then
+    if ! sudo pacman-key --lsign-key "$repository_key" &>/dev/null; then
         log error "failed to sign the repository key: $repository_key"
         return 1
     fi
