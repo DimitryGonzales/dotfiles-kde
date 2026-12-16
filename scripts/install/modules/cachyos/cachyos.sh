@@ -5,11 +5,9 @@ key_server="keyserver.ubuntu.com"
 
 gpg_homedir="/etc/pacman.d/gnupg"
 
-cachyos_keyring_url="https://mirror.cachyos.org/repo/x86_64/cachyos/cachyos-keyring-20240331-1-any.pkg.tar.zst"
-cachyos_mirrorlist_url="https://mirror.cachyos.org/repo/x86_64/cachyos/cachyos-mirrorlist-27-1-any.pkg.tar.zst"
 required_packages=(
-    "$cachyos_keyring_url"
-    "$cachyos_mirrorlist_url"
+    "https://mirror.cachyos.org/repo/x86_64/cachyos/cachyos-keyring-20240331-1-any.pkg.tar.zst"
+    "https://mirror.cachyos.org/repo/x86_64/cachyos/cachyos-mirrorlist-27-1-any.pkg.tar.zst"
 )
 
 pacman_cachyos_name="pacman-cachyos.conf"
