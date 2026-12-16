@@ -10,10 +10,22 @@ alias ls="eza -lgh --icons --hyperlink --group-directories-first"
 alias lsa="ls -a"
 
 # Packages
-alias clean="sudo rm -r /var/cache/pacman/pkg/download-*; yes | paru -Sccd"
+alias c="sudo rm -rf /var/cache/pacman/pkg/download-*(N); yes | paru -Sccd"
 
 alias p="paru"
 alias pcachy="p --config /etc/pacman-cachyos.conf"
 
-alias updateeac="pcachy -Sy --needed cachyos-eac-signing-key cachyos-keyring cachyos-mirrorlist systemd-boot-cachyos-signed"
-alias update="p && updateeac"
+cachy_repository_packages=(
+    cachyos-keyring
+    cachyos-mirrorlist
+)
+alias ucachyrepo='pcachy -Sy --needed cachyos/${^cachy_repository_packages}'
+
+cachy_eac_packages=(
+    cachyos-eac-signing-key
+    linux-cachyos-eac
+    systemd-boot-cachyos-signed
+)
+alias ucachyeac='pcachy -Sy --needed cachyos/${^cachy_eac_packages}'
+
+alias u="p -Syu --ignore ${(j:,:)cachy_eac_packages} && ucachyrepo && ucachyeac && c"
