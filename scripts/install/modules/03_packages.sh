@@ -1,12 +1,4 @@
 packages=(
-    # AMDGPU
-    lib32-mesa
-    lib32-vulkan-icd-loader
-    lib32-vulkan-radeon
-    mesa
-    vulkan-icd-loader
-    vulkan-radeon
-
     # Browsers
     brave-origin-bin
     helium-browser-bin
@@ -72,15 +64,6 @@ packages=(
     spotify-launcher
     yt-dlp
 
-    # Pacman
-    pacman-contrib
-    reflector
-
-    # Pipewire
-    lib32-pipewire lib32-pipewire-jack
-    pipewire pipewire-alsa pipewire-audio pipewire-jack pipewire-pulse
-    wireplumber
-
     # Security
     ente-auth-bin
     proton-vpn-gtk-app
@@ -94,11 +77,27 @@ packages=(
     signal-desktop
     vesktop-bin
 
+    # System
+    reflector
+    yadm
+
+    # System: amdgpu
+    lib32-mesa
+    lib32-vulkan-icd-loader
+    lib32-vulkan-radeon
+    mesa
+    vulkan-icd-loader
+    vulkan-radeon
+
+    # System: pipewire
+    lib32-pipewire lib32-pipewire-jack
+    pipewire pipewire-alsa pipewire-audio pipewire-jack pipewire-pulse
+    wireplumber
+
     # Terminal
     bat
     eza
     micro wl-clipboard
-    yadm
 
     # Terminal: zsh
     zsh zsh-autosuggestions zsh-completions zsh-history-substring-search zsh-syntax-highlighting

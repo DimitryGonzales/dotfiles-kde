@@ -9,7 +9,6 @@ custom_services=(
 
 package_services=(
     system:docker.socket
-    system:paccache.timer
     system:plasmalogin.service
     system:reflector.timer
     system:systemd-oomd.service
