@@ -50,7 +50,6 @@ packages=(
     # KDE
     ark 7zip unarchiver unrar
     dolphin dolphin-plugins ffmpegthumbs kdegraphics-thumbnailers
-    dragon
     filelight
     koko
     kwallet kwalletmanager
@@ -61,6 +60,7 @@ packages=(
     # Media
     constrict libva-utils
     spotify-launcher
+    vlc vlc-plugins-all
     yt-dlp
 
     # Security
