@@ -53,7 +53,6 @@ packages=(
     dragon
     filelight
     koko
-    konsole
     kwallet kwalletmanager
     partitionmanager
     plasma-login-manager
@@ -97,6 +96,7 @@ packages=(
     # Terminal
     bat
     eza
+    ghostty
     micro wl-clipboard
 
     # Terminal: zsh
