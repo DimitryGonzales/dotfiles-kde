@@ -106,6 +106,7 @@ packages=(
     # Theme
     bibata-cursor-theme-bin
     darkly-bin darkly-gtk-git
+    libadwaita-without-adwaita
 
     # Wine
     wine
