@@ -1,0 +1,22 @@
+background = #222222
+foreground = #f1f1f1
+
+palette = 0 = #474747
+palette = 1 = #fa4336
+palette = 2 = #4cb450
+palette = 3 = #ffa000
+palette = 4 = #3478da
+palette = 5 = #a027b4
+palette = 6 = #1b8c96
+palette = 7 = #cccccc
+palette = 8 = #474747
+palette = 9 = #fa4336
+palette = 10 = #4cb450
+palette = 11 = #ffa000
+palette = 12 = #3478da
+palette = 13 = #a027b4
+palette = 14 = #1b8c96
+palette = 15 = #cccccc
+
+cursor-color = cell-foreground
+cursor-text = cell-background

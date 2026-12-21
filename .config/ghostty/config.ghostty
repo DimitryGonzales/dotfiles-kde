@@ -1,0 +1,35 @@
+font-family = "JetBrainsMono Nerd Font"
+font-feature = -calt, -liga, -dlig
+font-size = 10
+
+theme = darkly
+palette-generate = true
+palette-harmonious = true
+
+cursor-style = block
+
+mouse-hide-while-typing = true
+
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = no-bell,notify
+notify-on-command-finish-after = 0ns
+
+working-directory = home
+
+window-padding-x = 12
+window-padding-y = 12
+
+window-padding-balance = equal
+window-padding-color = extend
+
+window-inherit-working-directory = false
+tab-inherit-working-directory = false
+split-inherit-working-directory = false
+window-inherit-font-size = false
+
+window-height = 35
+window-width = 130
+
+focus-follows-mouse = true
+
+shell-integration-features = no-cursor
